@@ -228,5 +228,43 @@
             </a>
           </div>
         </div>
+<a href="curriculum.pdf.pdf" target="_blank" class="link-btn">
+          📋 CURRICULUM ARTISTICO
+        </a>
 
+        <a href="https://www.raiplaysound.it/audio/2026/04/Napoli-senza-confini-del-13042026-Tony-Di-Palma-ab8d3944-4ac9-46b3-bc4e-8b9c0b793fcc.html?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="link-btn">
+          🎙️ INTERVISTA IN RADIO
+        </a>
+
+        <a href="MediaKit TonyDiPalma.pdf" target="_blank" class="link-btn">
+          📄 MEDIA KIT
+        </a>
+
+        <div class="link-btn highlight" onclick="copiaEmail()">
+          ✉️ LAVORA CON ME
+          <div class="email-text" id="email-indirizzo">tonydipalmaprestigiatore@gmail.com</div>
+          <div class="copy-feedback" id="copy-msg">✓ Email copiata!</div>
+        </div>
+      </div>
+
+      <footer>
+        © 2026 Tony Di Palma
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function copiaEmail() {
+      const email = "tonydipalmaprestigiatore@gmail.com";
+      navigator.clipboard.writeText(email).then(function() {
+        const msg = document.getElementById("copy-msg");
+        msg.style.display = "block";
+        setTimeout(function() {
+          msg.style.display = "none";
+        }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
         <a
