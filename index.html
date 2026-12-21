@@ -18,37 +18,78 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
+      padding: 0 0 40px 0;
     }
 
     .container {
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       text-align: center;
+      overflow: hidden;
     }
 
-    .profile-pic {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #f5c518;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    /* Banner foto grande in alto con bordo inferiore curvo */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background-image: url('profilo.jpg.png');
+      background-size: cover;
+      background-position: center top;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 50px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 17, 36, 0.1) 0%, rgba(7, 17, 36, 0.85) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px;
+    }
+
+    .hero-curve {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: 2;
+    }
+
+    .hero-curve svg {
+      display: block;
+      width: 100%;
+      height: 38px;
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: -0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
 
     .subtitle {
       color: #b0c4de;
       font-size: 16px;
-      margin-bottom: 30px;
-      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .links-wrapper {
+      padding: 20px 20px 0 20px;
     }
 
     .links {
@@ -71,20 +112,9 @@
     }
 
     .link-btn:hover {
-      background-color: rgba(245, 197, 24, 0.15);
-      border-color: #f5c518;
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
       transform: translateY(-2px);
-    }
-
-    .link-btn.primary {
-      background-color: #f5c518;
-      color: #071124;
-      border-color: #f5c518;
-      font-weight: 700;
-    }
-
-    .link-btn.primary:hover {
-      background-color: #ffd73b;
     }
 
     .video-section {
@@ -123,8 +153,8 @@
     }
 
     .video-btn:hover {
-      background-color: rgba(245, 197, 24, 0.15);
-      border-color: #f5c518;
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
     }
 
     footer {
@@ -136,54 +166,66 @@
 </head>
 <body>
   <div class="container">
-    <img src="profilo.jpg.png" alt="Tony Di Palma" class="profile-pic">
-
-    <h1>Tony Di Palma</h1>
-    <p class="subtitle">Prestigiatore</p>
-
-    <div class="links">
-      <a href="https://instagram.com/tony_di_palma_" target="_blank" class="link-btn primary">
-        Instagram
-      </a>
-
-      <a href="https://tiktok.com/@tony_di_palma_" target="_blank" class="link-btn">
-        TIKTOK
-      </a>
-
-      <div class="video-section">
-        <div class="video-title">🎬 Video Promo</div>
-        <div class="video-grid">
-          <a href="https://www.instagram.com/p/DDUfIldNwr9/" target="_blank" class="video-btn">
-            ▶ CLOSE-UP SHOW
-          </a>
-          <a href="https://www.instagram.com/reel/DTp-q3NDcRX/" target="_blank" class="video-btn">
-            ▶ MAGIC SHOW
-          </a>
-        </div>
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Tony Di Palma</h1>
+        <p class="subtitle">Prestigiatore</p>
       </div>
-
-      <a href="curriculum.pdf.pdf" target="_blank" class="link-btn">
-        📋 CURRICULUM ARTISTICO
-      </a>
-<a href="https://www.raiplaysound.it/audio/2026/04/Napoli-senza-confini-del-13042026-Tony-Di-Palma-ab8d3944-4ac9-46b3-bc4e-8b9c0b793fcc.html?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="link-btn">
-        🎙️ Intervista in Radio
-      </a>
-      <a href="MediaKit TonyDiPalma.pdf" target="_blank" class="link-btn">
-        📄 MEDIA KIT
-      </a>
-
-      <div class="link-btn" onclick="mostraEmail()" style="cursor: pointer;">
-        ✉️ COLLABORAZIONI &amp; BOOKING
-        <div id="box-email" style="display: none; margin-top: 10px; font-size: 14px; color: #f5c518; word-break: break-all;">
-          tonydipalmaprestigiatore@gmail.com
-        </div>
+      <div class="hero-curve">
+        <svg viewBox="0 0 500 50" preserveAspectRatio="none">
+          <path d="M0,45 Q250,0 500,45 L500,50 L0,50 Z" fill="#071124"></path>
+        </svg>
       </div>
     </div>
 
-    <footer>
-      © 2026 Tony Di Palma
-    </footer>
+    <div class="links-wrapper">
+      <div class="links">
+        <a href="https://instagram.com/tony_di_palma_" target="_blank" class="link-btn">
+          Instagram
+        </a>
+
+        <a href="https://tiktok.com/@tony_di_palma_" target="_blank" class="link-btn">
+          TIKTOK
+        </a>
+
+        <div class="video-section">
+          <div class="video-title">🎬 VIDEO PROMO</div>
+          <div class="video-grid">
+            <a href="https://www.instagram.com/p/DDUFILDNwr9/" target="_blank" class="video-btn">
+              ▶ CLOSE-UP SHOW
+            </a>
+            <a href="https://www.instagram.com/reel/DTp-q3NDcRX/" target="_blank" class="video-btn">
+              ▶ MAGIC SHOW
+            </a>
+          </div>
+        </div>
+
+        <a href="curriculum.pdf.pdf" target="_blank" class="link-btn">
+          📋 CURRICULUM ARTISTICO
+        </a>
+
+        <a href="LINK_INTERVISTA_RADIO" target="_blank" class="link-btn">
+          🎙️ Intervista in Radio
+        </a>
+
+        <a href="MediaKit TonyDiPalma.pdf" target="_blank" class="link-btn">
+          📄 MEDIA KIT
+        </a>
+
+        <div class="link-btn" onclick="mostraEmail()" style="cursor: pointer;">
+          ✉️ COLLABORAZIONI &amp; BOOKING
+          <div id="box-email" style="display: none; margin-top: 10px; font-size: 14px; color: #b0c4de; word-break: break-all;">
+            tonydipalmaprestigiatore@gmail.com
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        © 2026 Tony Di Palma
+      </footer>
+    </div>
   </div>
+
   <script>
     function mostraEmail() {
       var box = document.getElementById("box-email");
