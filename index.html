@@ -136,7 +136,7 @@
 </head>
 <body>
   <div class="container">
-    <img src="profilo.jpg" alt="Tony Di Palma" class="profile-pic">
+    <img src="profilo.jpg.png" alt="Tony Di Palma" class="profile-pic">
 
     <h1>Tony Di Palma</h1>
     <p class="subtitle">Prestigiatore</p>
@@ -147,37 +147,50 @@
       </a>
 
       <a href="https://tiktok.com/@tony_di_palma_" target="_blank" class="link-btn">
-        🎵 TikTok
+        TIKTOK
       </a>
 
       <div class="video-section">
         <div class="video-title">🎬 Video Promo</div>
         <div class="video-grid">
           <a href="https://www.instagram.com/p/DDUfIldNwr9/" target="_blank" class="video-btn">
-            ▶ Promo 1
+            ▶ CLOSE-UP SHOW
           </a>
           <a href="https://www.instagram.com/reel/DTp-q3NDcRX/" target="_blank" class="video-btn">
-            ▶ Promo 2
+            ▶ MAGIC SHOW
           </a>
         </div>
       </div>
 
       <a href="curriculum.pdf.pdf" target="_blank" class="link-btn">
-        📋 Curriculum Artistico
+        📋 CURRICULUM ARTISTICO
       </a>
 
       <a href="MediaKit TonyDiPalma.pdf" target="_blank" class="link-btn">
-        📄 Scarica il Media Kit
+        📄 MEDIA KIT
       </a>
 
-      <a href="mailto:tonydipalmaprestigiatore@gmail.com" class="link-btn">
-        ✉️ Collaborazioni &amp; Booking
-      </a>
+      <div class="link-btn" onclick="mostraEmail()" style="cursor: pointer;">
+        ✉️ COLLABORAZIONI &amp; BOOKING
+        <div id="box-email" style="display: none; margin-top: 10px; font-size: 14px; color: #f5c518; word-break: break-all;">
+          tonydipalmaprestigiatore@gmail.com
+        </div>
+      </div>
     </div>
 
     <footer>
       © 2026 Tony Di Palma
     </footer>
   </div>
+  <script>
+    function mostraEmail() {
+      var box = document.getElementById("box-email");
+      if (box.style.display === "none") {
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
+    }
+  </script>
 </body>
 </html>
